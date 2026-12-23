@@ -71,10 +71,23 @@ header .btn{min-height:44px;padding:0 18px}
 
 /* 히어로 */
 .hero{position:relative;min-height:clamp(560px,86vh,860px);display:grid;align-items:end;color:var(--w)}
-.hero>.pic{position:absolute;inset:0}
-.hero>.pic::after{bottom:auto;top:16px;left:auto;right:16px;text-align:right;max-width:60%}
-.hero .shade{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(12,23,7,.7),rgba(12,23,7,.3) 55%,rgba(12,23,7,.05))}
-.hero .wrap{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;padding-block:clamp(56px,8vw,110px)}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide::after{bottom:auto;top:16px;left:auto;right:16px;text-align:right;max-width:60%}
+/* 디밍: 사진 전체를 한 번 어둡게 하고, 글자가 있는 왼쪽과 아래를 조금 더 어둡게 합니다 */
+.hero .shade{position:absolute;inset:0;z-index:2;background:
+  linear-gradient(90deg,rgba(12,23,7,.62),rgba(12,23,7,.2) 60%,rgba(12,23,7,0)),
+  linear-gradient(0deg,rgba(12,23,7,.45),rgba(12,23,7,0) 50%),
+  rgba(12,23,7,.32)}
+.dots{position:absolute;z-index:4;right:max(5vw,18px);bottom:20px;display:flex;gap:2px}
+.dots button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:28px;height:3px;background:var(--w);opacity:.45;transition:opacity .3s}
+.dots button[aria-current=true]::before{opacity:1}
+.dots button:focus-visible{outline:2px solid var(--w);outline-offset:-6px}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+@media(max-width:700px){.dots{right:auto;left:max(5vw,18px);bottom:10px}}
+.hero .wrap{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:minmax(0,1fr);align-items:end;gap:24px;padding-block:clamp(56px,8vw,110px)}
 .hero h1{font-size:clamp(42px,6.6vw,88px);line-height:1.08;margin-bottom:20px}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:30em;margin-bottom:30px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -181,7 +194,13 @@ footer .copy{width:100%;border-top:1px solid var(--g);padding-top:18px;margin-to
 
 <main id="top">
 <section class="hero" aria-labelledby="hero-t">
-  <div class="pic" data-file="images/hero.jpg" data-note="매장 전경 · 가로 사진"><img src="images/hero.jpg" alt="차다림 매장 전경"></div>
+  <div class="slides" id="slides" aria-roledescription="carousel" aria-label="차다림 매장 사진">
+    <div class="pic slide on" data-file="images/hero.jpg" data-note="메인 배너 1"><img src="images/hero.jpg" alt="차다림 간판"></div>
+    <div class="pic slide" data-file="images/hero2.jpg" data-note="메인 배너 2"><img src="images/hero2.jpg" alt="담요가 덮인 휴식 공간"></div>
+    <div class="pic slide" data-file="images/hero3.jpg" data-note="메인 배너 3"><img src="images/hero3.jpg" alt="격자창 아래 원목 좌석"></div>
+    <div class="pic slide" data-file="images/hero4.jpg" data-note="메인 배너 4"><img src="images/hero4.jpg" alt="나무 소품과 바구니"></div>
+    <div class="pic slide" data-file="images/hero5.jpg" data-note="메인 배너 5"><img src="images/hero5.jpg" alt="소품이 진열된 유리장"></div>
+  </div>
   <div class="shade"></div>
   <div class="wrap">
     <div>
@@ -192,8 +211,8 @@ footer .copy{width:100%;border-top:1px solid var(--g);padding-top:18px;margin-to
         <a class="btn ghost" href="#visit">오시는 길</a>
       </div>
     </div>
-    <div class="vert" aria-hidden="true"><span>차</span><span>다</span><span>림</span><small>전통차 힐링카페</small></div>
   </div>
+  <div class="dots" id="dots" aria-label="배너 사진 선택"></div>
 </section>
 
 <section class="story band" id="story" aria-labelledby="story-t">
@@ -347,6 +366,31 @@ footer .copy{width:100%;border-top:1px solid var(--g);padding-top:18px;margin-to
     if (img.complete) (img.naturalWidth ? ok : no)();
     else { img.addEventListener('load', ok); img.addEventListener('error', no); }
   }
+
+  // 메인 배너: 6초마다 다음 사진으로 넘어갑니다. 사진 파일이 없는 칸은 건너뜁니다.
+  const dotsEl = document.getElementById('dots');
+  let cur = 0, timer = null;
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const live = () => [...document.querySelectorAll('.slide')].filter(el => el.classList.contains('has') || el.querySelector('img'));
+  const show = n => {
+    const list = live(); if (!list.length) return;
+    cur = (n + list.length) % list.length;
+    document.querySelectorAll('.slide').forEach(el => el.classList.toggle('on', el === list[cur]));
+    dotsEl.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === cur));
+  };
+  const drawDots = () => {
+    const list = live();
+    dotsEl.hidden = list.length < 2;
+    dotsEl.innerHTML = list.map((_, i) => `<button type="button" aria-label="${i + 1}번째 사진"></button>`).join('');
+    dotsEl.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { show(i); start(); }));
+    show(Math.min(cur, list.length - 1));
+  };
+  const start = () => {
+    clearInterval(timer);
+    if (!quiet) timer = setInterval(() => { if (!document.hidden) show(cur + 1); }, 6000);
+  };
+  document.querySelectorAll('.slide img').forEach(img => img.addEventListener('error', drawDots));
+  drawDots(); start();
 }
 </script>
 </body>
