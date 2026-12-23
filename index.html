@@ -80,15 +80,35 @@ header .btn{min-height:44px;padding:0 18px}
   linear-gradient(90deg,rgba(12,23,7,.62),rgba(12,23,7,.2) 60%,rgba(12,23,7,0)),
   linear-gradient(0deg,rgba(12,23,7,.45),rgba(12,23,7,0) 50%),
   rgba(12,23,7,.32)}
-.dots{position:absolute;z-index:4;right:max(5vw,18px);bottom:20px;display:flex;gap:2px}
+/* 사진 움직임: 보이는 동안 천천히 다가오듯 줌아웃 */
+.slide img{transform:scale(1.12) translate(var(--x,0),var(--y,0));transform-origin:center}
+.slide.on img,.slide.prev img{animation:drift 7.6s cubic-bezier(.25,.6,.3,1) forwards}
+@keyframes drift{to{transform:scale(1) translate(0,0)}}
+.slide:nth-child(1){--x:-1.5%;--y:1%}.slide:nth-child(2){--x:1.5%;--y:-1%}.slide:nth-child(3){--x:-1%;--y:-1.5%}.slide:nth-child(4){--x:1.5%;--y:1%}.slide:nth-child(5){--x:-1.5%;--y:-1%}
+/* 배너 하단: 사진 설명 + 진행 막대 */
+.bar{position:absolute;z-index:4;right:max(5vw,18px);bottom:22px;display:flex;align-items:center;gap:14px;color:var(--w)}
+.cap{font-size:14px;letter-spacing:.02em;opacity:.9;transition:opacity .5s}
+.cap.fade{opacity:0}
+.dots{display:flex;gap:2px}
 .dots button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
-.dots button::before{content:"";width:28px;height:3px;background:var(--w);opacity:.45;transition:opacity .3s}
-.dots button[aria-current=true]::before{opacity:1}
+.dots button{position:relative}
+.dots button::before{content:"";width:32px;height:2px;background:rgba(255,255,255,.4)}
+.dots button::after{content:"";position:absolute;left:6px;top:21px;height:2px;width:0;background:var(--w)}
+.dots button[aria-current=true]::after{animation:fill 6s linear forwards}
+.dots.still button[aria-current=true]::after{animation:none;width:32px}
+@keyframes fill{to{width:32px}}
 .dots button:focus-visible{outline:2px solid var(--w);outline-offset:-6px}
-@media(prefers-reduced-motion:reduce){.slide{transition:none}}
-@media(max-width:700px){.dots{right:auto;left:max(5vw,18px);bottom:10px}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}.slide img,.slide.on img{animation:none;transform:none}.rise{animation:none!important;opacity:1!important}.dots button[aria-current=true]::after{animation:none;width:32px}}
+@media(max-width:700px){.bar{right:auto;left:max(5vw,18px);bottom:8px}.cap{display:none}}
 .hero .wrap{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:minmax(0,1fr);align-items:end;gap:24px;padding-block:clamp(56px,8vw,110px)}
-.hero h1{font-size:clamp(42px,6.6vw,88px);line-height:1.08;margin-bottom:20px}
+.hero h1{font-size:clamp(42px,6.4vw,84px);font-weight:700;line-height:1.12;letter-spacing:-.02em;margin-bottom:22px}
+.hero h1 span{display:block}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:clamp(15px,1.4vw,18px);margin-bottom:18px;letter-spacing:.04em}
+.eyebrow::before{content:"";width:36px;height:1px;background:currentColor}
+/* 글자 등장: 처음 열릴 때 아래에서 위로 차례로 */
+.rise{opacity:0;animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.rise.d1{animation-delay:.15s}.rise.d2{animation-delay:.35s}.rise.d3{animation-delay:.55s}.rise.d4{animation-delay:.8s}.rise.d5{animation-delay:1s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:30em;margin-bottom:30px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .vert{display:flex;flex-direction:column;align-items:center;gap:.12em;font-family:var(--serif);font-weight:800;font-size:clamp(44px,6vw,84px);line-height:1.1;padding-bottom:6px}
@@ -195,24 +215,25 @@ footer .copy{width:100%;border-top:1px solid var(--g);padding-top:18px;margin-to
 <main id="top">
 <section class="hero" aria-labelledby="hero-t">
   <div class="slides" id="slides" aria-roledescription="carousel" aria-label="차다림 매장 사진">
-    <div class="pic slide on" data-file="images/hero.jpg" data-note="메인 배너 1"><img src="images/hero.jpg" alt="차다림 간판"></div>
-    <div class="pic slide" data-file="images/hero2.jpg" data-note="메인 배너 2"><img src="images/hero2.jpg" alt="담요가 덮인 휴식 공간"></div>
-    <div class="pic slide" data-file="images/hero3.jpg" data-note="메인 배너 3"><img src="images/hero3.jpg" alt="격자창 아래 원목 좌석"></div>
-    <div class="pic slide" data-file="images/hero4.jpg" data-note="메인 배너 4"><img src="images/hero4.jpg" alt="나무 소품과 바구니"></div>
-    <div class="pic slide" data-file="images/hero5.jpg" data-note="메인 배너 5"><img src="images/hero5.jpg" alt="소품이 진열된 유리장"></div>
+    <div class="pic slide on" data-file="images/hero.jpg" data-note="메인 배너 1" data-cap="차다림 입구"><img src="images/hero.jpg" alt="차다림 간판"></div>
+    <div class="pic slide" data-file="images/hero2.jpg" data-note="메인 배너 2" data-cap="따뜻한 휴식 공간"><img src="images/hero2.jpg" alt="담요가 덮인 휴식 공간"></div>
+    <div class="pic slide" data-file="images/hero3.jpg" data-note="메인 배너 3" data-cap="격자창 아래 원목 좌석"><img src="images/hero3.jpg" alt="격자창 아래 원목 좌석"></div>
+    <div class="pic slide" data-file="images/hero4.jpg" data-note="메인 배너 4" data-cap="나무 소품과 바구니"><img src="images/hero4.jpg" alt="나무 소품과 바구니"></div>
+    <div class="pic slide" data-file="images/hero5.jpg" data-note="메인 배너 5" data-cap="정갈하게 놓인 소품"><img src="images/hero5.jpg" alt="소품이 진열된 유리장"></div>
   </div>
   <div class="shade"></div>
   <div class="wrap">
     <div>
-      <h1 id="hero-t">차를 달이는<br>느린 시간</h1>
-      <p>차다림은 따뜻한 전통차와 건식사우나가 함께하는 나주의 힐링카페입니다. 잠시 걸음을 멈추고, 천천히 쉬어 가세요.</p>
-      <div class="cta">
+      <div class="eyebrow rise d1">나주 · 전통차 힐링카페</div>
+      <h1 id="hero-t"><span class="rise d2">차를 달이는</span><span class="rise d3">느린 시간</span></h1>
+      <p class="rise d4">차다림은 따뜻한 전통차와 건식사우나가 함께하는 나주의 힐링카페입니다. 잠시 걸음을 멈추고, 천천히 쉬어 가세요.</p>
+      <div class="cta rise d5">
         <a class="btn fill" href="#story">차다림 이야기</a>
         <a class="btn ghost" href="#visit">오시는 길</a>
       </div>
     </div>
   </div>
-  <div class="dots" id="dots" aria-label="배너 사진 선택"></div>
+  <div class="bar"><span class="cap" id="cap" aria-live="polite"></span><div class="dots" id="dots" aria-label="배너 사진 선택"></div></div>
 </section>
 
 <section class="story band" id="story" aria-labelledby="story-t">
@@ -374,13 +395,21 @@ footer .copy{width:100%;border-top:1px solid var(--g);padding-top:18px;margin-to
   const live = () => [...document.querySelectorAll('.slide')].filter(el => el.classList.contains('has') || el.querySelector('img'));
   const show = n => {
     const list = live(); if (!list.length) return;
+    const was = list[cur];
     cur = (n + list.length) % list.length;
-    document.querySelectorAll('.slide').forEach(el => el.classList.toggle('on', el === list[cur]));
+    document.querySelectorAll('.slide').forEach(el => {
+      el.classList.toggle('prev', el === was && el !== list[cur]);
+      el.classList.toggle('on', el === list[cur]);
+    });
+    const cap = document.getElementById('cap');
+    cap.classList.add('fade');
+    setTimeout(() => { cap.textContent = list[cur].dataset.cap || ''; cap.classList.remove('fade'); }, 250);
     dotsEl.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === cur));
   };
   const drawDots = () => {
     const list = live();
     dotsEl.hidden = list.length < 2;
+    dotsEl.classList.toggle('still', quiet);
     dotsEl.innerHTML = list.map((_, i) => `<button type="button" aria-label="${i + 1}번째 사진"></button>`).join('');
     dotsEl.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { show(i); start(); }));
     show(Math.min(cur, list.length - 1));
