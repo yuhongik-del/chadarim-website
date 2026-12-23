@@ -20,7 +20,8 @@
   --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;background:var(--w)}
+html{scroll-padding-top:80px;background:var(--w);scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--w);color:var(--g);font:17px/1.75 var(--sans);overflow-x:clip;word-break:keep-all}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -493,7 +494,8 @@ footer .copy{width:100%;border-top:1px solid var(--g);padding-top:18px;margin-to
 }
 </script>
 <script>
-{const h=document.querySelector('header');const f=()=>h.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f();}
+{const h=document.querySelector('header');const f=()=>h.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f();
+ const pad=()=>document.documentElement.style.scrollPaddingTop=(h.offsetHeight+8)+'px';addEventListener('resize',pad);pad();}
 </script>
 </body>
 </html>
