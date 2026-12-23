@@ -186,6 +186,33 @@ header .btn.fill:hover{background:var(--g);color:var(--w)}
 .gal .pic:last-child{grid-column:span 2}
 @media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:170px}.gal .pic:first-child{grid-column:span 2;grid-row:span 1}}
 
+/* 방명록 */
+.gb .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:start}
+.gb-form{margin-top:32px;border:1px solid rgba(74,97,47,.22);border-radius:20px;padding:clamp(22px,3vw,32px);box-shadow:0 12px 32px rgba(12,23,7,.07)}
+.gb-form label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.gb-form input,.gb-form textarea{width:100%;font:16px/1.6 var(--sans);color:var(--g);background:var(--w);border:1px solid rgba(74,97,47,.35);border-radius:12px;padding:12px 14px;margin-bottom:18px}
+.gb-form textarea{min-height:140px;resize:vertical;margin-bottom:6px}
+.gb-form input:focus,.gb-form textarea:focus{outline:2px solid var(--g);outline-offset:1px;border-color:var(--g)}
+.gb-form ::placeholder{color:var(--g);opacity:.45}
+.gb-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;margin-bottom:18px;opacity:.8}
+.gb-form .btn{width:100%;border-radius:999px}
+.gb-form .btn[disabled]{opacity:.45;cursor:not-allowed}
+.gb-msg{font-size:15px;margin:14px 0 0;min-height:1.6em}
+.gb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.gb-note{font-size:13px;opacity:.75;margin:14px 0 0}
+.gb-list{display:grid;gap:14px}
+.gb-list h3{font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:.06em;margin-bottom:6px;display:flex;justify-content:space-between}
+.gb-item{border-top:1px solid rgba(74,97,47,.22);padding:20px 0 4px}
+.gb-item .who{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
+.gb-item .who b{font-weight:500;font-size:16px}
+.gb-item .who time{opacity:.7}
+.gb-item p{margin:0;white-space:pre-line;font-size:16px}
+.gb-reply{margin-top:12px;padding:12px 16px;border-left:2px solid var(--g);font-size:15px}
+.gb-reply b{display:block;font-weight:500;font-size:14px;margin-bottom:2px}
+.gb-empty{border-top:1px solid rgba(74,97,47,.22);padding:28px 0;opacity:.8}
+.gb-more{justify-self:start;border-radius:999px;min-height:44px;margin-top:6px;background:transparent;color:var(--g);cursor:pointer;font-family:inherit}
+@media(max-width:820px){.gb .wrap{grid-template-columns:minmax(0,1fr)}}
+
 /* 방문 */
 .visit{background:var(--g);color:var(--w)}
 .visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
@@ -223,6 +250,7 @@ footer .copy{width:100%;border-top:1px solid var(--g);padding-top:18px;margin-to
       <a href="#experience">경험</a>
       <a href="#menu">대표 차</a>
       <a href="#space">공간</a>
+      <a href="#guestbook">방명록</a>
       <a href="#visit">오시는 길</a>
     </nav>
     <a class="btn fill" href="#visit">방문 안내</a>
@@ -330,6 +358,30 @@ footer .copy{width:100%;border-top:1px solid var(--g);padding-top:18px;margin-to
     <h2 id="space-t">빛과 초록이 머무는 자리</h2>
     <p class="lead" style="margin-bottom:36px">창가에 앉아 찻잔의 온기를 느끼며, 조용히 쉬어 가요.</p>
     <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="gb band" id="guestbook" aria-labelledby="gb-t" style="padding-top:0">
+  <div class="wrap">
+    <div>
+      <div class="han">방명록</div>
+      <h2 id="gb-t">다녀가신 이야기를<br>남겨 주세요</h2>
+      <p class="lead">차다림에서의 시간이 어떠셨는지 들려주세요. 남겨 주신 글은 확인한 뒤 방명록에 올라갑니다.</p>
+      <form class="gb-form" id="gbForm" novalidate>
+        <label for="gbName">이름</label>
+        <input id="gbName" name="nickname" maxlength="20" autocomplete="nickname" placeholder="닉네임도 괜찮아요" required>
+        <label for="gbText">남기실 글</label>
+        <textarea id="gbText" name="content" maxlength="500" placeholder="따뜻한 한마디를 남겨 주세요" required></textarea>
+        <div class="gb-row"><span>확인 후 게시됩니다</span><span id="gbCount">0 / 500</span></div>
+        <div class="gb-hp" aria-hidden="true"><label for="gbWeb">웹사이트</label><input id="gbWeb" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn fill" type="submit" id="gbSend">글 남기기</button>
+        <p class="gb-msg" id="gbMsg" role="status" aria-live="polite"></p>
+        <p class="gb-note">이름과 글만 받습니다. 전화번호 같은 개인정보는 적지 말아 주세요.</p>
+      </form>
+    </div>
+    <div class="gb-list" id="gbList" aria-live="polite">
+      <h3><span>남겨 주신 글</span><span id="gbTotal"></span></h3>
+    </div>
   </div>
 </section>
 
@@ -490,6 +542,76 @@ footer .copy{width:100%;border-top:1px solid var(--g);padding-top:18px;margin-to
     addEventListener('scroll', onScroll, {passive: true});
     addEventListener('resize', onScroll);
     flow();
+  }
+}
+</script>
+<script>
+/* 방명록: Cusdis(cusdis.com)에 글을 저장하고, 관리자가 승인한 글만 보여 줍니다.
+   Cusdis에서 사이트를 만든 뒤 받은 App ID를 아래 GB_APP_ID에 넣으면 작동합니다. */
+{
+  const GB_APP_ID = '';
+  const GB_HOST = 'https://cusdis.com';
+  const GB_PAGE = 'guestbook';
+  const $ = id => document.getElementById(id);
+  const form = $('gbForm'), list = $('gbList'), msg = $('gbMsg'), send = $('gbSend');
+  const say = t => { msg.textContent = t; };
+  $('gbText').addEventListener('input', e => { $('gbCount').textContent = e.target.value.length + ' / 500'; });
+  const fmt = d => { const t = new Date(d); return isNaN(t) ? '' : t.getFullYear() + '. ' + (t.getMonth() + 1) + '. ' + t.getDate() + '.'; };
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  let page = 1, more = null;
+  const note = t => { list.querySelectorAll('.gb-empty').forEach(n => n.remove()); list.appendChild(el('div', 'gb-empty', t)); };
+  function item(c) {
+    const box = el('article', 'gb-item');
+    const who = el('div', 'who'); who.append(el('b', '', c.by_nickname || '손님'));
+    const tm = el('time', '', fmt(c.createdAt)); tm.dateTime = c.createdAt || ''; who.append(tm);
+    box.append(who, el('p', '', c.content || ''));
+    for (const r of (c.replies && c.replies.data) || []) {
+      const rp = el('div', 'gb-reply');
+      rp.append(el('b', '', r.moderatorId ? '차다림' : (r.by_nickname || '손님')), el('p', '', r.content || ''));
+      box.append(rp);
+    }
+    return box;
+  }
+  async function load() {
+    try {
+      const res = await fetch(`${GB_HOST}/api/open/comments?appId=${encodeURIComponent(GB_APP_ID)}&pageId=${GB_PAGE}&page=${page}`);
+      if (!res.ok) throw 0;
+      const w = (await res.json()).data;
+      if (more) { more.remove(); more = null; }
+      $('gbTotal').textContent = w.commentCount ? w.commentCount + '개' : '';
+      if (!w.commentCount) return note('아직 남겨진 글이 없어요. 첫 글을 남겨 주세요.');
+      w.data.forEach(c => list.appendChild(item(c)));
+      if (page < w.pageCount) {
+        more = el('button', 'btn gb-more', '글 더 보기'); more.type = 'button';
+        more.onclick = () => { page++; load(); };
+        list.appendChild(more);
+      }
+    } catch (e) { note('방명록을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.'); }
+  }
+  if (!GB_APP_ID) {
+    send.disabled = true;
+    say('방명록 연결을 준비하고 있습니다.');
+    note('방명록 연결을 준비하고 있습니다. 곧 글을 남기실 수 있습니다.');
+  } else {
+    load();
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const nickname = $('gbName').value.trim(), content = $('gbText').value.trim();
+      if (!nickname) { say('이름을 적어 주세요.'); $('gbName').focus(); return; }
+      if (!content) { say('남기실 글을 적어 주세요.'); $('gbText').focus(); return; }
+      if ($('gbWeb').value) { form.reset(); say('소중한 글 고마워요. 확인한 뒤 방명록에 올라가요.'); return; }
+      send.disabled = true; say('보내는 중입니다…');
+      try {
+        const res = await fetch(`${GB_HOST}/api/open/comments`, {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({appId: GB_APP_ID, pageId: GB_PAGE, nickname, content, email: '', pageUrl: location.href, pageTitle: '차다림 방명록'})
+        });
+        if (!res.ok) throw 0;
+        form.reset(); $('gbCount').textContent = '0 / 500';
+        say('소중한 글 고마워요. 확인한 뒤 방명록에 올라가요.');
+      } catch (err) { say('글을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.'); }
+      send.disabled = false;
+    });
   }
 }
 </script>
