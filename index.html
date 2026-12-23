@@ -4,27 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>차다림 힐링카페</title>
-<meta name="claude:search" content="나주의 힐링카페 차다림 공식 홈페이지입니다. 전통차와 양자에너지 건식사우나를 소개하고, 공간 사진과 대표 메뉴, 영업시간과 오시는 길을 안내합니다. 큰 사진 배너와 짙은 녹색, 크림색, 붉은 낙관이 어우러진 전통 찻집 느낌의 카페 웹사이트입니다.">
+<meta name="claude:search" content="나주의 힐링카페 차다림 공식 홈페이지입니다. 전통차와 양자에너지 건식사우나를 소개하고, 공간 사진과 대표 메뉴, 영업시간과 오시는 길을 안내합니다. 큰 사진 배너와 화이트, 그린 두 가지 색만 쓴 단정한 전통 찻집 느낌의 카페 웹사이트입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+/* 색은 화이트와 그린 두 가지만 씁니다. 그라데이션은 사진 위 어둡게 하기(dimming)에만 씁니다. */
 :root{
-  color-scheme:light dark;
-  --onyx:#0C1707;--olive:#4A612F;--matcha:#879D55;--cream:#EEE6D1;--parch:#FAF5EF;--seal:#A8442E;
-  --bg:light-dark(#FAF5EF,#0f1a0b);
-  --alt:light-dark(#EEE6D1,#16230f);
-  --ink:light-dark(#0C1707,#EEE6D1);
-  --soft:light-dark(#4f5847,#b4bba2);
-  --line:light-dark(#d8ceb4,#2c3d24);
-  --accent:light-dark(#4A612F,#a9bd78);
+  color-scheme:light;
+  --g:#4A612F;      /* 그린 */
+  --w:#FFFFFF;      /* 화이트 */
+  --dim:rgba(12,23,7,.55);
   --serif:"Noto Serif KR","Nanum Myeongjo",serif;
   --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 var(--sans);overflow-x:clip;word-break:keep-all}
+html{scroll-padding-top:80px;background:var(--w)}
+body{margin:0;background:var(--w);color:var(--g);font:17px/1.75 var(--sans);overflow-x:clip;word-break:keep-all}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.2;margin:0}
@@ -32,40 +28,39 @@ h2{font-size:clamp(30px,4vw,46px);margin-bottom:16px}
 p{margin:0 0 12px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,18px)}
 .band{padding-block:clamp(72px,9vw,128px)}
-.lead{font-size:18px;color:var(--soft);max-width:34em}
-.han{font-family:var(--serif);color:var(--accent);font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.lead{font-size:18px;max-width:34em}
+.han{font-family:var(--serif);font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
 .han::before{content:"";width:28px;height:1px;background:currentColor}
 .center{text-align:center}.center .lead{margin-inline:auto}.center .han{justify-content:center}.center .han::after{content:"";width:28px;height:1px;background:currentColor}
-.ph{color:var(--soft);border-bottom:1.5px dashed var(--matcha)}
-:focus-visible{outline:3px solid var(--matcha);outline-offset:3px;border-radius:4px}
+.ph{border-bottom:1.5px dashed currentColor;opacity:.75}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.rule{border-top:1px solid var(--g)}
 
 /* 사진 자리: images/ 폴더에 파일을 넣으면 자동으로 사진이 보입니다 */
-.pic{position:relative;overflow:hidden;background:
-  radial-gradient(120% 90% at 25% 15%,rgba(250,245,239,.22),transparent 55%),
-  linear-gradient(140deg,#24321a,#4A612F 55%,#6f844a)}
-.pic.light{background:radial-gradient(120% 90% at 25% 15%,#fff8,transparent 55%),linear-gradient(140deg,#d8ccad,#EEE6D1 60%,#e4d8bb)}
-.pic::after{content:"사진 자리 · " attr(data-file) "\A" attr(data-note);white-space:pre-line;position:absolute;left:16px;bottom:14px;right:16px;font:500 13px/1.5 var(--sans);color:rgba(250,245,239,.75)}
-.pic.light::after{color:#6a6b55}
+.pic{position:relative;overflow:hidden;background:var(--g)}
+.pic::after{content:"사진 자리 · " attr(data-file) "\A" attr(data-note);white-space:pre-line;position:absolute;left:16px;bottom:14px;right:16px;font:500 13px/1.5 var(--sans);color:var(--w);opacity:.8}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .pic.has::after{display:none}
 
 /* 상단 */
-.top{background:var(--onyx);color:#d9dccb;font-size:14px}
+.top{background:var(--g);color:var(--w);font-size:14px}
 .top .wrap{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;padding-block:8px}
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:var(--w);border-bottom:1px solid var(--g)}
 header .wrap{display:flex;align-items:center;gap:16px;min-height:74px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
 .logo b{font-family:var(--serif);font-weight:800;font-size:25px;line-height:1}
-.logo small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.logo small{display:block;font-size:13px;margin-top:4px}
 .seal{width:42px;height:42px;flex:none}
 nav{display:flex;gap:2px}
-nav a{text-decoration:none;font-size:16px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px}
-nav a:hover{background:var(--alt)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:4px;font-weight:500;font-size:16px;text-decoration:none;border:1.5px solid transparent;transition:background .2s}
-.btn.fill{background:var(--olive);color:var(--parch)}
-.btn.fill:hover{background:var(--onyx)}
-.btn.ghost{border-color:rgba(250,245,239,.7);color:var(--parch)}
-.btn.ghost:hover{background:rgba(250,245,239,.15)}
+nav a{text-decoration:none;font-size:16px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:2px;font-weight:500;font-size:16px;text-decoration:none;border:1.5px solid var(--g);transition:background .2s,color .2s}
+.btn.fill{background:var(--g);color:var(--w)}
+.btn.fill:hover{background:var(--w);color:var(--g)}
+.btn.ghost{border-color:var(--w);color:var(--w);background:transparent}
+.btn.ghost:hover{background:var(--w);color:var(--g)}
+.hero .btn.fill,.visit .btn.fill{background:var(--w);color:var(--g);border-color:var(--w)}
+.hero .btn.fill:hover,.visit .btn.fill:hover{background:transparent;color:var(--w)}
 header .btn{min-height:44px;padding:0 18px}
 @media(max-width:820px){
   header .wrap{flex-wrap:wrap;gap:0;padding-block:8px}
@@ -75,59 +70,60 @@ header .btn{min-height:44px;padding:0 18px}
 }
 
 /* 히어로 */
-.hero{position:relative;min-height:clamp(560px,86vh,860px);display:grid;align-items:end;color:var(--parch)}
+.hero{position:relative;min-height:clamp(560px,86vh,860px);display:grid;align-items:end;color:var(--w)}
 .hero>.pic{position:absolute;inset:0}
 .hero>.pic::after{bottom:auto;top:16px;left:auto;right:16px;text-align:right;max-width:60%}
-.hero .shade{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(12,23,7,.78),rgba(12,23,7,.35) 55%,rgba(12,23,7,.1)),linear-gradient(0deg,rgba(12,23,7,.6),transparent 45%)}
+.hero .shade{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(12,23,7,.7),rgba(12,23,7,.3) 55%,rgba(12,23,7,.05))}
 .hero .wrap{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;padding-block:clamp(56px,8vw,110px)}
 .hero h1{font-size:clamp(42px,6.6vw,88px);line-height:1.08;margin-bottom:20px}
-.hero p{font-size:clamp(17px,1.6vw,20px);max-width:30em;color:#eae6d6;margin-bottom:30px}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:30em;margin-bottom:30px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.vert{display:flex;flex-direction:column;align-items:center;gap:.12em;font-family:var(--serif);font-weight:800;font-size:clamp(44px,6vw,84px);line-height:1.1;opacity:.92;padding-bottom:6px}
-.vert small{font-size:15px;font-weight:400;margin-top:14px;opacity:.85}
+.vert{display:flex;flex-direction:column;align-items:center;gap:.12em;font-family:var(--serif);font-weight:800;font-size:clamp(44px,6vw,84px);line-height:1.1;padding-bottom:6px}
+.vert small{font-size:15px;font-weight:400;margin-top:14px}
 @media(max-width:700px){.vert{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* 이야기 */
 .story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
 .story .pic{aspect-ratio:4/5}
 .story .stack{position:relative}
-.story .stack .small{position:absolute;width:42%;aspect-ratio:1;right:-6%;bottom:-8%;border:8px solid var(--bg)}
+.story .stack .small{position:absolute;width:42%;aspect-ratio:1;right:-6%;bottom:-8%;border:8px solid var(--w)}
 .story .quote{font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);line-height:1.6;margin:22px 0}
 .meaning{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
 .meaning div{display:flex;gap:12px;align-items:center}
-.meaning b{font-family:var(--serif);font-size:44px;line-height:1;color:var(--accent)}
-.meaning span{font-size:15px;color:var(--soft);line-height:1.5}
+.meaning b{font-family:var(--serif);font-size:44px;line-height:1}
+.meaning span{font-size:15px;line-height:1.5}
 @media(max-width:820px){.story .wrap{grid-template-columns:minmax(0,1fr)}.story .stack{margin-right:6%;margin-bottom:24px}.story .stack>.pic:first-child{aspect-ratio:4/3}}
 
 /* 경험 */
-.exp{background:var(--alt)}
+.exp{padding-top:0}
+.exp .rule{padding-top:clamp(72px,9vw,128px)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:48px}
-.card{background:var(--bg);display:flex;flex-direction:column}
+.card{display:flex;flex-direction:column;border:1px solid var(--g)}
 .card .pic{aspect-ratio:4/3}
 .card .t{padding:24px 26px 28px}
-.card .k{font-family:var(--serif);color:var(--seal);font-size:15px;margin-bottom:6px}
+.card .k{font-family:var(--serif);font-size:15px;margin-bottom:6px}
 .card h3{font-size:24px;margin-bottom:10px}
-.card p{color:var(--soft);font-size:16px;margin:0}
+.card p{font-size:16px;margin:0}
 @media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}.card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.card .pic{aspect-ratio:auto;min-height:220px}}
 @media(max-width:520px){.card{grid-template-columns:minmax(0,1fr)}.card .pic{aspect-ratio:16/10;min-height:0}}
 
 /* 와이드 배너 */
-.wide{position:relative;min-height:clamp(420px,60vh,600px);display:grid;align-items:center;color:var(--parch)}
+.wide{position:relative;min-height:clamp(420px,60vh,600px);display:grid;align-items:center;color:var(--w)}
 .wide>.pic{position:absolute;inset:0}
 .wide>.pic::after{bottom:auto;top:16px}
-.wide .shade{position:absolute;inset:0;z-index:2;background:rgba(12,23,7,.55)}
+.wide .shade{position:absolute;inset:0;z-index:2;background:var(--dim)}
 .wide .wrap{position:relative;z-index:3;text-align:center;width:100%;padding-block:56px}
 .wide h2{font-size:clamp(28px,4.4vw,52px);line-height:1.35;margin-bottom:26px}
 .ways{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
-.ways div{border:1px solid rgba(250,245,239,.5);background:rgba(12,23,7,.35);padding:16px 26px;flex:0 1 280px}
+.ways div{border:1px solid var(--w);padding:16px 26px;flex:0 1 280px}
 .ways b{display:block;font-family:var(--serif);font-size:20px}
-.ways span{font-size:15px;color:#e3e6d6}
+.ways span{font-size:15px}
 
 /* 메뉴 */
 .menu .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:40px}
 .item .pic{aspect-ratio:1;margin-bottom:16px}
 .item h3{font-size:21px;margin-bottom:4px}
-.item p{font-size:15px;color:var(--soft);margin:0}
+.item p{font-size:15px;margin:0}
 @media(max-width:900px){.menu .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* 갤러리 */
@@ -137,37 +133,31 @@ header .btn{min-height:44px;padding:0 18px}
 @media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:170px}.gal .pic:first-child{grid-column:span 2;grid-row:span 1}}
 
 /* 방문 */
-.visit{background:var(--onyx);color:var(--cream)}
+.visit{background:var(--g);color:var(--w)}
 .visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
-.visit .han{color:var(--matcha)}
-.visit .ph{color:#b9bea9}
 .info{margin:30px 0 32px;display:grid}
-.info div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid #26371e}
-.info dt{color:var(--matcha);font-size:15px}
+.info div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--w)}
+.info dt{font-size:15px;opacity:.85}
 .info dd{margin:0}
-.visit .pic{aspect-ratio:4/5}
-.visit .btn.ghost{border-color:var(--matcha)}
+.visit .pic{aspect-ratio:4/5;border:1px solid var(--w)}
 @media(max-width:820px){.visit .wrap{grid-template-columns:minmax(0,1fr)}.visit .pic{aspect-ratio:16/10}}
 
-footer{background:#081005;color:#b9bea9;padding-block:44px 32px;font-size:15px}
+footer{background:var(--w);color:var(--g);padding-block:44px 32px;font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:start}
-footer .logo b{color:var(--parch)}
-footer .logo small{color:#8d957d}
 footer p{margin:0 0 4px}
-footer .ph{color:#9da394}
 footer ul{list-style:none;padding:0;margin:0;display:flex;gap:6px 18px;flex-wrap:wrap}
 footer li a{display:inline-flex;min-height:40px;align-items:center}
-footer .copy{width:100%;border-top:1px solid #1c2a15;padding-top:18px;margin-top:8px;font-size:13px;color:#7f8770}
+footer .copy{width:100%;border-top:1px solid var(--g);padding-top:18px;margin-top:8px;font-size:13px}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="seal" viewBox="0 0 48 48">
-    <rect x="2" y="2" width="44" height="44" rx="5" fill="#A8442E"/>
-    <rect x="6" y="6" width="36" height="36" rx="2" fill="none" stroke="#FAF5EF" stroke-width="1.4" opacity=".8"/>
-    <text x="24" y="22" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="800" font-size="13" fill="#FAF5EF">차다</text>
-    <text x="24" y="37" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="800" font-size="13" fill="#FAF5EF">림</text>
+    <rect x="2" y="2" width="44" height="44" rx="5" fill="#4A612F"/>
+    <rect x="6" y="6" width="36" height="36" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".8"/>
+    <text x="24" y="22" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="800" font-size="13" fill="#FFFFFF">차다</text>
+    <text x="24" y="37" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="800" font-size="13" fill="#FFFFFF">림</text>
   </symbol>
 </svg>
 
@@ -210,7 +200,7 @@ footer .copy{width:100%;border-top:1px solid #1c2a15;padding-top:18px;margin-top
   <div class="wrap">
     <div class="stack">
       <div class="pic" data-file="images/story.jpg" data-note="차를 우리는 손 · 세로 사진"><img src="images/story.jpg" alt="차를 우리는 모습"></div>
-      <div class="pic light small" data-file="images/story-2.jpg" data-note="찻잔 · 정사각"><img src="images/story-2.jpg" alt="전통 찻잔"></div>
+      <div class="pic small" data-file="images/story-2.jpg" data-note="찻잔 · 정사각"><img src="images/story-2.jpg" alt="전통 찻잔"></div>
     </div>
     <div>
       <div class="han">이름 이야기</div>
@@ -226,6 +216,7 @@ footer .copy{width:100%;border-top:1px solid #1c2a15;padding-top:18px;margin-top
 </section>
 
 <section class="exp band" id="experience" aria-labelledby="exp-t">
+  <div class="wrap"><div class="rule"></div></div>
   <div class="wrap center">
     <div class="han">차다림에서의 시간</div>
     <h2 id="exp-t">마시고, 데우고, 머무르다</h2>
@@ -342,12 +333,12 @@ footer .copy{width:100%;border-top:1px solid #1c2a15;padding-top:18px;margin-top
 
   document.getElementById('menuList').innerHTML = menu.map((m, i) => `
     <article class="item">
-      ${pic(m.file, '메뉴 사진 · 정사각', m.name || '메뉴', i % 2 ? 'light' : '')}
+      ${pic(m.file, '메뉴 사진 · 정사각', m.name || '메뉴')}
       <h3>${f(m.name, '메뉴명 입력')}</h3>
       <p>${f(m.desc, '한 줄 소개 입력')}</p>
     </article>`).join('');
 
-  document.getElementById('gal').innerHTML = gallery.map((g, i) => pic(g.file, g.note, g.alt, i === 2 ? 'light' : '')).join('');
+  document.getElementById('gal').innerHTML = gallery.map((g, i) => pic(g.file, g.note, g.alt)).join('');
 
   // 사진 파일이 있으면 표시하고, 없으면 사진 자리 안내를 남깁니다.
   for (const img of document.querySelectorAll('.pic img')) {
