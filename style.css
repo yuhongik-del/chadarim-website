@@ -265,3 +265,29 @@ footer .copy{width:100%;border-top:1px solid var(--g);padding-top:18px;margin-to
 .gb-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;text-decoration:none;margin-bottom:20px}
 .gb-back svg{width:16px;height:16px}
 @media(hover:hover) and (pointer:fine){.gb-back:hover{text-decoration:underline}}
+
+/* 줄바꿈: 제목은 줄 길이를 고르게, 본문은 마지막 줄에 한두 글자만 남지 않게 */
+h1,h2,h3,.quote{text-wrap:balance}
+p,dd,.lead{text-wrap:pretty}
+footer li{display:flex;align-items:center;min-height:40px}
+
+/* 모바일 다듬기 */
+@media(max-width:600px){
+  h2{font-size:30px;line-height:1.35}
+  .row h3{font-size:28px;line-height:1.2;margin-bottom:8px}
+  .row .sub{font-size:17px;margin-bottom:6px}
+  .row p{font-size:16px}
+  .rows{gap:48px}
+  .meaning svg{width:44px;height:44px;padding:10px}
+  .meaning b{font-size:26px}
+  .menu .grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .item{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:18px;align-items:center}
+  .item .pic{grid-row:span 2;margin:0;border-radius:inherit}
+  .item h3{font-size:21px;align-self:end}
+  .item p{align-self:start}
+  .item .pic::after{font-size:11px;left:8px;right:8px;bottom:8px}
+  .rv-card{width:min(78vw,320px)}
+  .rv-viewport{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  footer .wrap{flex-direction:column;gap:14px}
+}
+.nw{white-space:nowrap}
