@@ -26,16 +26,16 @@
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="차다림 처음으로"><svg class="seal" aria-hidden="true"><use href="#seal"/></svg><span><b>차다림</b><small>전통차 · 힐링카페</small></span></a>
-    <nav aria-label="주요 메뉴">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">메뉴<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
+    <nav id="nav" aria-label="주요 메뉴">
       <a href="#story">이야기</a>
       <a href="#experience">경험</a>
       <a href="#menu">대표 차</a>
       <a href="#space">공간</a>
       <a href="#reviews">리뷰</a>
-      <a href="guestbook.html">방명록</a>
       <a href="#visit">오시는 길</a>
     </nav>
-    <a class="btn fill" href="#visit">방문 안내</a>
+    <a class="btn fill" href="https://map.naver.com/p/search/%EB%82%98%EC%A3%BC%EC%8B%9C%20%EB%B0%B0%EB%A9%A71%EA%B8%B8%2010" target="_blank" rel="noopener">길찾기<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h9v9M16 4 4 16"/></svg></a>
   </div>
 </header>
 
@@ -51,7 +51,6 @@
   <div class="shade"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow rise d1">나주 · 전통차 힐링카페</div>
       <h1 id="hero-t"><span class="rise d2">차를 달이는</span><span class="rise d3">느린 시간</span></h1>
       <p class="rise d4">차다림은 따뜻한 전통차와 건식사우나가 함께하는 나주의 힐링카페입니다. 잠시 걸음을 멈추고, 천천히 쉬어 가세요.</p>
       <div class="cta rise d5">
@@ -71,7 +70,7 @@
     </div>
     <div>
       <h2 id="story-t">차를 달이다,<br>차다림입니다</h2>
-      <p class="quote">"한 잔의 차가 식기까지,<br>그 시간만큼은 나를 위해 써요."</p>
+      <p class="quote">“한 잔의 차가 식기까지,<br>그 시간만큼은 나를 위해 써요.”</p>
       <p class="lead">차다림은 '차를 달임'이라는 뜻을 담고 있습니다. 차를 서두르지 않고 천천히 달이듯, 따뜻한 전통차와 몸을 데우는 건식사우나로 바쁜 하루 속에서도 느긋하게 쉬어 가는 시간을 드리고자 합니다.</p>
       <div class="meaning">
         <div>
@@ -88,25 +87,23 @@
 </section>
 
 <section class="exp band" id="experience" aria-labelledby="exp-t">
-  <div class="wrap"><div class="rule"></div></div>
-  <div class="wrap center">
-    <div class="han">차다림에서의 시간</div>
-    <h2 id="exp-t">마시고, 데우고, 머무르다</h2>
-    <p class="lead">차다림에서는 차 한 잔부터 온열 휴식까지, 원하는 만큼 쉬어 가실 수 있습니다.</p>
-  </div>
   <div class="wrap">
-    <div class="cards">
-      <article class="card">
+    <div class="exp-head">
+      <h2 id="exp-t">마시고, 데우고, 머무르다</h2>
+      <p class="lead">차다림에서는 차 한 잔부터 온열 휴식까지, 원하는 만큼 쉬어 가실 수 있습니다.</p>
+    </div>
+    <div class="rows">
+      <article class="row">
         <div class="pic" data-file="images/tea.jpg" data-note="전통차 · 가로 사진"><img src="images/tea.jpg" alt="전통차"></div>
-        <div class="t"><div class="k">마시다</div><h3>정성껏 달인 전통차</h3><p>쌍화차, 대추차 같은 전통차를 따뜻하게 준비합니다. 찻잔을 감싸 쥐고 천천히 음미해 보세요.</p></div>
+        <div><h3>마시다</h3><p class="sub">정성껏 달인 전통차</p><p>쌍화차, 대추차 같은 전통차를 따뜻하게 준비합니다. 찻잔을 감싸 쥐고 천천히 음미해 보세요.</p></div>
       </article>
-      <article class="card">
-        <div class="pic" data-file="images/sauna.jpg" data-note="건식사우나 · 가로 사진"><img src="images/sauna.jpg" alt="건식사우나"></div>
-        <div class="t"><div class="k">데우다</div><h3>양자에너지 건식사우나</h3><p>몸을 따뜻하게 데우는 건식사우나를 운영합니다. 하루의 피로가 스르르 풀리는 걸 느껴 보세요.</p></div>
+      <article class="row">
+        <div class="pic" data-file="images/sauna.jpg" data-note="건식사우나 · 가로 사진"><img src="images/sauna.jpg" alt="건식사우나 입구"></div>
+        <div><h3>데우다</h3><p class="sub">양자에너지 건식사우나</p><p>몸을 따뜻하게 데우는 건식사우나를 운영합니다. 하루의 피로가 스르르 풀리는 걸 느껴 보세요.</p></div>
       </article>
-      <article class="card">
-        <div class="pic" data-file="images/space.jpg" data-note="휴식 공간 · 가로 사진"><img src="images/space.jpg" alt="휴식 공간"></div>
-        <div class="t"><div class="k">머무르다</div><h3>따로 마련된 쉼의 자리</h3><p>음료 공간과 휴식·온열 공간이 나뉘어 있습니다. 조용히 차를 마시기에도, 오래 쉬기에도 편안해요.</p></div>
+      <article class="row">
+        <div class="pic" data-file="images/space.jpg" data-note="휴식 공간 · 가로 사진"><img src="images/space.jpg" alt="휴식 공간의 안마의자"></div>
+        <div><h3>머무르다</h3><p class="sub">따로 마련된 쉼의 자리</p><p>음료 공간과 휴식·온열 공간이 나뉘어 있습니다. 조용히 차를 마시기에도, 오래 쉬기에도 편안해요.</p></div>
       </article>
     </div>
   </div>
@@ -116,7 +113,6 @@
   <div class="pic" data-file="images/banner.jpg" data-note="창가·휴식 장면 · 넓은 가로 사진"><img src="images/banner.jpg" alt="차다림에서 쉬는 모습"></div>
   <div class="shade"></div>
   <div class="wrap">
-    <div class="han">이용 안내</div>
     <h2 id="wide-t">직접 만드는 전통 차와<br>피로를 풀어 줄 사우나까지</h2>
     <div class="ways">
       <div class="way"><span class="tag">음료 이용</span><strong>전통차 한 잔</strong><span class="sub">음료 공간 따로 운영</span><p>사우나를 이용하지 않아도 음료 공간에서 차만 즐기실 수 있습니다.</p></div>
@@ -127,7 +123,6 @@
 
 <section class="menu band" id="menu" aria-labelledby="menu-t">
   <div class="wrap">
-    <div class="han">대표 차</div>
     <h2 id="menu-t">계절을 담은 한 잔</h2>
     <p class="lead" style="margin:0">차다림의 대표 전통차를 소개합니다. 전체 메뉴와 가격은 매장에서 확인하실 수 있습니다.</p>
     <div class="grid" id="menuList"></div>
@@ -136,7 +131,6 @@
 
 <section class="band" id="space" aria-labelledby="space-t" style="padding-top:0">
   <div class="wrap">
-    <div class="han">공간</div>
     <h2 id="space-t">빛과 초록이 머무는 자리</h2>
     <p class="lead" style="margin-bottom:36px">창가에 앉아 찻잔의 온기를 느끼며, 조용히 쉬어 가요.</p>
     <div class="gal" id="gal"></div>
@@ -147,13 +141,9 @@
   <div class="wrap">
     <div class="rv-head">
       <div>
-        <div class="han">손님 이야기</div>
         <h2 id="rv-t">다녀가신 분들이<br>남겨 주신 이야기</h2>
       </div>
-      <div class="rv-score">
-        <span class="num"><span class="ph">0.0</span></span>
-        <span class="side"><span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg></span><span class="meta"><span class="ph">리뷰 출처 · 리뷰 수 입력</span></span></span>
-      </div>
+      <p class="rv-score"><span class="num"><span class="ph">0.0</span></span><span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg></span><span class="ph">리뷰 출처 · 리뷰 수 입력</span></p>
     </div>
   </div>
   <div class="rv-viewport" id="rvView">
@@ -161,7 +151,7 @@
   </div>
   <div class="wrap">
     <div class="rv-foot">
-      <button class="rv-toggle" type="button" id="rvToggle" aria-pressed="false">❚❚ 잠시 멈추기</button>
+      <button class="rv-toggle" type="button" id="rvToggle" aria-pressed="false"><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1"/><rect x="8.5" y="2" width="3" height="10" rx="1"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 2.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L4.4 1.7a.6.6 0 0 0-.9.5z"/></svg><span>잠시 멈추기</span></button>
       <a class="btn fill" href="guestbook.html">방명록에 글 남기기</a>
     </div>
   </div>
@@ -179,7 +169,7 @@
         <div><dt>주차</dt><dd><span class="ph">주차 안내 입력</span></dd></div>
       </dl>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn fill" href="https://map.naver.com/p/search/%EB%82%98%EC%A3%BC%EC%8B%9C%20%EB%B0%B0%EB%A9%A71%EA%B8%B8%2010">네이버 지도에서 보기</a>
+        <a class="btn fill" href="https://map.naver.com/p/search/%EB%82%98%EC%A3%BC%EC%8B%9C%20%EB%B0%B0%EB%A9%A71%EA%B8%B8%2010" target="_blank" rel="noopener">네이버 지도에서 보기<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h9v9M16 4 4 16"/></svg></a>
       </div>
     </div>
     <div class="pic" data-file="images/exterior.jpg" data-note="건물 외관·입구 · 세로 사진"><img src="images/exterior.jpg" alt="차다림 건물 외관"></div>
@@ -196,6 +186,7 @@
       <p><span class="ph">전화번호 입력</span></p>
     </div>
     <ul>
+      <li><a href="guestbook.html">방명록</a></li>
       <li><span class="ph">인스타그램 주소 입력</span></li>
     </ul>
     <p class="copy">© 2026 차다림. All rights reserved.</p>
@@ -282,21 +273,21 @@
   pics.forEach(el => {
     el.classList.add('px');
     if (el.closest('.wide')) return;               // 와이드 배너는 흐름만
-    const target = el.closest('.card,.item') || el; // 카드·메뉴는 글자와 함께 떠오름
+    const target = el.closest('.item') || el;        // 메뉴는 글자와 함께 떠오름
     target.classList.add('reveal');
-    const box = el.closest('.cards,.grid,.gal');    // 같은 줄은 차례로
+    const box = el.closest('.grid,.gal');          // 같은 줄은 차례로
     if (box) { const n = groups.get(box) || 0; groups.set(box, n + 1); if (n % 4) target.classList.add('d' + Math.min(n % 4, 3)); }
   });
   // 글자: 소제목, 제목, 본문, 안내 박스가 스크롤에 따라 차례로 떠오릅니다
-  const textSel = '.han,h2,.lead,.quote,.meaning,.way,.info>div,.visit .wrap>div>div:last-child,.wide h2';
+  const textSel = 'h2,.lead,.quote,.meaning,.way,.row>div:last-child,.rv-score,.info,.visit .wrap>div>div:last-child';
   const order = new Map();
   document.querySelectorAll('main section:not(.hero)').forEach(sec => {
     sec.querySelectorAll(textSel).forEach(el => {
-      if (el.closest('.card,.item') || el.classList.contains('reveal')) return;
+      if (el.closest('.item') || el.classList.contains('reveal')) return;
       el.classList.add('reveal', 'txt');
       const box = el.parentElement;
       const n = order.get(box) || 0; order.set(box, n + 1);
-      el.style.transitionDelay = Math.min(n * 0.1, 0.5) + 's';
+      el.style.transitionDelay = Math.min(n * 0.06, 0.3) + 's';
     });
   });
   const showAll = () => document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
@@ -317,7 +308,7 @@
         if (r.bottom < -100 || r.top > vh + 100) continue;
         const k = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2); // -1 ~ 1
         const amp = el.closest('.wide') ? 0.12 : 0.07;
-        el.style.setProperty('--py', (-k * r.height * amp).toFixed(1) + 'px');
+        const img = el.querySelector('img'); if (img) img.style.transform = `translate3d(0,${(-k * r.height * amp).toFixed(1)}px,0)`;
       }
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(flow); } };
@@ -356,9 +347,17 @@
   btn.addEventListener('click', () => {
     const p = sec.classList.toggle('paused');
     btn.setAttribute('aria-pressed', p);
-    btn.textContent = p ? '▶ 다시 흐르기' : '❚❚ 잠시 멈추기';
+    btn.querySelector('span').textContent = p ? '다시 흐르기' : '잠시 멈추기';
   });
 }
+</script>
+<script>
+{const h=document.querySelector('header'),b=h.querySelector('.menu-btn'),n=document.getElementById('nav');
+ const set=o=>{h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'닫기':'메뉴';};
+ b.addEventListener('click',()=>set(!h.classList.contains('open')));
+ n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus();}});
+ matchMedia('(min-width:821px)').addEventListener('change',e=>{if(e.matches)set(false)});}
 </script>
 <script>
 {const h=document.querySelector('header');const f=()=>h.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f();
