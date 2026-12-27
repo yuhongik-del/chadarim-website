@@ -144,7 +144,7 @@ header .btn.fill{min-height:42px;padding:0 18px;background:transparent;color:var
 @media(max-width:820px){.story .wrap{grid-template-columns:minmax(0,1fr)}.story .stack{margin-bottom:48px}.story .stack>.pic:first-child{aspect-ratio:4/3}.story .stack .small{width:34%;right:4%;bottom:-36px;border-width:6px}}
 
 /* 경험: 사진과 글이 번갈아 놓이는 세 줄 */
-.exp{padding-top:0}
+
 .exp-head{max-width:40em;margin-bottom:clamp(48px,6vw,80px)}
 .rows{display:grid;gap:clamp(56px,8vw,112px)}
 .row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -215,6 +215,10 @@ header .btn.fill{min-height:42px;padding:0 18px;background:transparent;color:var
 
 /* 방문 */
 .visit{background:var(--g);color:var(--w)}
+/* 초록 면 구역: 흰 구역과 번갈아 */
+.on-g{background:var(--g);color:var(--w);--line:rgba(255,255,255,.24)}
+.on-g .pic{background:rgba(255,255,255,.12)}
+.on-g ::selection{background:var(--w);color:var(--g)}
 .visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
 .info{margin:30px 0 32px;display:grid}
 .info div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--w)}
