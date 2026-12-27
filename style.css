@@ -296,7 +296,8 @@ footer li{display:flex;align-items:center;min-height:40px}
   .row p{font-size:15px}
   .rows{gap:44px}
   .wide h2{font-size:22px}
-  .way{padding:24px 22px 22px}
+  .ways{padding-inline:14px;gap:14px}
+  .way{padding:22px 22px 20px;border-radius:18px}
   .way strong{font-size:22px}
   .way p{font-size:14px}
   .menu .grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}
