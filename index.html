@@ -307,7 +307,7 @@
         const r = el.getBoundingClientRect();
         if (r.bottom < -100 || r.top > vh + 100) continue;
         const k = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2); // -1 ~ 1
-        const amp = el.closest('.wide') ? 0.12 : 0.07;
+        const amp = el.closest('.wide') ? 0.07 : 0.05;  // 사진 여유(위아래 9%)보다 작게 움직여 빈틈이 생기지 않게
         const img = el.querySelector('img'); if (img) img.style.transform = `translate3d(0,${(-k * r.height * amp).toFixed(1)}px,0)`;
       }
     };

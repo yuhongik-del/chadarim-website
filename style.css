@@ -131,10 +131,9 @@ header .btn.fill{min-height:42px;padding:0 18px;background:transparent;color:var
 .story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
 .story .pic{aspect-ratio:4/5}
 .story .stack{position:relative}
-.story .stack .small{position:absolute;z-index:2;width:42%;aspect-ratio:1;right:-6%;bottom:-8%;border:8px solid var(--w)}
+.story .stack .small{position:absolute;z-index:2;width:40%;aspect-ratio:1;right:7%;bottom:-10%;border:8px solid var(--w)}
 .story h2{margin-bottom:28px}
 .story .quote{font-family:var(--serif);font-size:clamp(19px,1.9vw,23px);line-height:1.7;margin:0 0 26px}
-@media(min-width:821px){.story .quote{text-indent:-.45em}}
 .story .lead{font-size:17px;line-height:1.85}
 .meaning{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:40px;border-block:1px solid var(--line)}
 .meaning>div{padding:26px 24px 24px 0}
@@ -142,7 +141,7 @@ header .btn.fill{min-height:42px;padding:0 18px;background:transparent;color:var
 .meaning svg{width:40px;height:40px;display:block;margin-bottom:12px}
 .meaning b{display:block;font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.2;margin:2px 0 8px}
 .meaning span{display:block;font-size:15px;line-height:1.6}
-@media(max-width:820px){.story .wrap{grid-template-columns:minmax(0,1fr)}.story .stack{margin-right:6%;margin-bottom:24px}.story .stack>.pic:first-child{aspect-ratio:4/3}}
+@media(max-width:820px){.story .wrap{grid-template-columns:minmax(0,1fr)}.story .stack{margin-bottom:48px}.story .stack>.pic:first-child{aspect-ratio:4/3}.story .stack .small{width:34%;right:4%;bottom:-36px;border-width:6px}}
 
 /* 경험: 사진과 글이 번갈아 놓이는 세 줄 */
 .exp{padding-top:0}
@@ -194,15 +193,15 @@ header .btn.fill{min-height:42px;padding:0 18px;background:transparent;color:var
 .gb-form input,.gb-form textarea{width:100%;font:16px/1.6 var(--sans);color:var(--g);background:var(--w);border:1px solid rgba(74,97,47,.35);border-radius:12px;padding:12px 14px;margin-bottom:18px}
 .gb-form textarea{min-height:140px;resize:vertical;margin-bottom:6px}
 .gb-form input:focus,.gb-form textarea:focus{outline:2px solid var(--g);outline-offset:1px;border-color:var(--g)}
-.gb-form ::placeholder{color:var(--g);opacity:.45}
-.gb-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;margin-bottom:18px;opacity:.8}
+.gb-form ::placeholder{color:var(--g);opacity:.85}
+.gb-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;margin-bottom:18px}
 .gb-form .btn{width:100%;border-radius:999px}
 .gb-form .btn[disabled]{opacity:.45;cursor:not-allowed}
 .gb-msg{font-size:15px;margin:14px 0 0;min-height:1.6em}
 .gb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.gb-note{font-size:13px;opacity:.85;margin:14px 0 0}
+.gb-note{font-size:13px;margin:14px 0 0}
 .gb-list{display:grid;gap:14px}
-.gb-list h3{font-family:var(--sans);font-size:15px;font-weight:500;margin-bottom:6px;display:flex;justify-content:space-between}
+.gb-list .gb-list-t{font-family:var(--sans);font-size:15px;font-weight:500;margin-bottom:6px;display:flex;justify-content:space-between}
 .gb-item{border-top:1px solid rgba(74,97,47,.22);padding:20px 0 4px}
 .gb-item .who{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
 .gb-item .who b{font-weight:500;font-size:16px}
