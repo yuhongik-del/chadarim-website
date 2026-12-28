@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6948630e">
+<link rel="stylesheet" href="style.css?v=a84fb262">
 </head>
 <body>
 
@@ -165,6 +165,25 @@
 <script>
 {const h=document.querySelector('header');const f=()=>h.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f();
  const pad=()=>document.documentElement.style.scrollPaddingTop=(h.offsetHeight+8)+'px';addEventListener('resize',pad);pad();}
+</script>
+<script>
+/* 문장 끝 한두 단어가 혼자 다음 줄로 넘어가지 않게, 마지막 몇 단어를 줄바꿈 없는 공백으로 묶습니다 */
+function keepTail(root){
+  (root||document).querySelectorAll('main p, main dd, main blockquote, main li, footer p').forEach(el=>{
+    if(el.dataset.tail) return; el.dataset.tail='1';
+    const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last=null,n;
+    while(n=tw.nextNode()) if(n.data.trim()) last=n;
+    if(!last) return;
+    const m=last.data.match(/^(\s*)(.*?)(\s*)$/s), words=m[2].split(/ +/);
+    if(words.length<3) return;
+    const fs=parseFloat(getComputedStyle(el).fontSize)||16, max=Math.max(6,Math.floor(el.clientWidth*0.75/fs));
+    let k=1,len=words[words.length-1].length;
+    while(k<words.length-1 && k<3 && len<10 && len+words[words.length-k-1].length<=max){k++;len+=words[words.length-k].length;}
+    if(k<2) return;
+    last.data=m[1]+words.slice(0,-k).join(' ')+' '+words.slice(-k).join('\u00a0')+m[3];
+  });
+}
+keepTail();
 </script>
 </body>
 </html>
